@@ -836,3 +836,101 @@ footer {
     color: #555;
     line-height: 1.6;
 }
+
+/* Menu no celular: botão ☰ que abre a lista na vertical */
+.nav-toggle {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    .nav-inner {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 0.7rem 1rem;
+        position: relative;
+    }
+
+    .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+        margin-left: auto;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .nav-toggle span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background: #fff;
+        border-radius: 2px;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    nav.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 0.3rem 0 0.6rem;
+        background: #1f6f4a;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    nav.nav-open > .nav-inner > ul {
+        display: flex;
+    }
+
+    nav a.nav-link {
+        padding: 0.8rem 1.2rem;
+        font-size: 1rem;
+        white-space: nowrap;
+        border-bottom: 0;
+        border-left: 3px solid transparent;
+    }
+
+    nav a.nav-link.active {
+        border-left-color: #fff;
+        background: rgba(255,255,255,0.08);
+    }
+
+    .nav-caret {
+        display: none;
+    }
+
+    /* No celular, as páginas de Áreas de Atuação aparecem sempre, logo abaixo */
+    nav .nav-dropdown-menu,
+    nav .nav-dropdown:hover .nav-dropdown-menu,
+    nav .nav-dropdown:focus-within .nav-dropdown-menu {
+        display: block;
+        position: static;
+        min-width: 0;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    nav .nav-dropdown-menu a {
+        padding: 0.6rem 1.2rem 0.6rem 2.2rem;
+        font-size: 0.95rem;
+        font-weight: 400;
+        white-space: normal;
+        opacity: 0.9;
+    }
+}
